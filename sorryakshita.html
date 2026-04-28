@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Akshita 🌸</title>
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --light-pink: #fff0f3;
+            --snap-yellow: #FFFC00;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-pink);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        /* 1. Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(255,240,243,0.8), rgba(255,240,243,0.8)), url('https://www.transparenttextures.com/patterns/pinstriped-suit.png');
+        }
+
+        .hero h1 { font-size: 3.5rem; color: var(--pink); margin: 0; }
+        .hero p { font-size: 1.2rem; color: #666; }
+
+        /* 2. Timeline Section */
+        .timeline { padding: 50px 20px; max-width: 800px; margin: auto; }
+        .memory-card {
+            background: white;
+            border: 3px solid #000;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 8px 8px 0px #333;
+            transform: rotate(-1deg);
+        }
+
+        /* 3. The Animation Stage (Old Scenes) */
+        .stage {
+            height: 400px;
+            position: relative;
+            background: #fff;
+            border: 4px solid #000;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+
+        .character { font-size: 70px; position: absolute; bottom: 20px; transition: 0.5s; }
+        .boy { left: 10%; animation: approach 3s forwards; }
+        .girl { right: 15%; }
+
+        .item { position: absolute; font-size: 35px; opacity: 0; top: -15px; left: 60px; }
+        #chocIcon { opacity: 1; }
+
+        /* 4. Moving No Button */
+        .controls { text-align: center; padding: 40px; position: relative; height: 150px;}
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            border: 3px solid #000;
+            cursor: pointer;
+            position: absolute;
+        }
+        #yesBtn { background: #4CAF50; color: white; left: 30%; }
+        #noBtn { background: #f44336; color: white; right: 30%; transition: 0.2s; }
+
+        /* Sky Message */
+        #sky-sorry {
+            position: absolute;
+            top: 50px;
+            width: 100%;
+            text-align: center;
+            font-size: 60px;
+            color: #ffcc00;
+            opacity: 0;
+            text-shadow: 0 0 20px #fff;
+        }
+
+        @keyframes approach { from { left: 10%; } to { left: 35%; } }
+
+        canvas { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>Sorry Akshita... 🥺</h1>
+        <p>I made a mistake, and I want to fix it. Scroll down please?</p>
+    </section>
+
+    <div class="timeline">
+        <div class="memory-card">
+            <h3>The Snapchat Days 👻</h3>
+            <p>Sab shuru hua wahan ki streaks aur lambi baaton se. Wo hamari pehli dosti...</p>
+        </div>
+        <div class="memory-card" style="transform: rotate(1deg);">
+            <h3>You are the Best! ✨</h3>
+            <p>Sach toh ye hai ki tum jaisa koi nahi. Tumhari baatein aur tumhara gussa, dono special hain.</p>
+        </div>
+    </div>
+
+    <div class="timeline">
+        <div class="stage" id="stage">
+            <div id="sky-sorry">S O R R Y</div>
+            <div class="character boy">
+                👦
+                <span class="item" id="chocIcon">🍫</span>
+                <span class="item" id="roseIcon">🌹</span>
+            </div>
+            <div class="character girl" id="girl">👧</div>
+        </div>
+    </div>
+
+    <h2 style="text-align: center; color: var(--pink);">Do you forgive me?</h2>
+    <div class="controls">
+        <button id="yesBtn" class="btn" onclick="celebrate()">YES</button>
+        <button id="noBtn" class="btn" onmouseover="moveNo()">NO</button>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <script>
+        // No Button Logic
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            noBtn.style.position = "fixed";
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Celebration Logic
+        function celebrate() {
+            const stage = document.getElementById('stage');
+            const sky = document.getElementById('sky-sorry');
+            const choc = document.getElementById('chocIcon');
+            const rose = document.getElementById('roseIcon');
+            const girl = document.getElementById('girl');
+
+            stage.style.background = "#0f0f1a";
+            choc.style.opacity = "0";
+            rose.style.opacity = "1";
+            rose.style.transform = "translate(40px, -10px) scale(1.2)";
+            sky.style.opacity = "1";
+            girl.innerHTML = "😊";
+
+            startHeartRain();
+            alert("Yay! I knew you're the best Akshita! ❤️✨");
+        }
+
+        // Heart Rain
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let hearts = [];
+
+        function startHeartRain() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            setInterval(() => {
+                hearts.push({
+                    x: Math.random() * canvas.width,
+                    y: -20,
+                    size: Math.random() * 20 + 15,
+                    speed: Math.random() * 3 + 2,
+                    symbol: ['❤️', '💖', '🌸'][Math.floor(Math.random()*3)]
+                });
+            }, 100);
+            animate();
+        }
+
+        function animate() {
+            ctx.clearRect(0,0, canvas.width, canvas.height);
+            hearts.forEach((h, i) => {
+                h.y += h.speed;
+                ctx.font = h.size + 'px serif';
+                ctx.fillText(h.symbol, h.x, h.y);
+                if(h.y > canvas.height) hearts.splice(i, 1);
+            });
+            requestAnimationFrame(animate);
+        }
+    </script>
+</body>
+</html>
